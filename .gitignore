@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build/Production
+dist/
+build/
+*.pyc
+
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+api_logs.txt
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Uploads/Static Content (Optional: keeps folder but ignores images)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Database Local Configs
+*.sql
+!database/ecommerce_db.sql

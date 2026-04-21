@@ -1,0 +1,92 @@
+================================================================================
+MULTI-VENDOR E-COMMERCE PLATFORM - PROJECT WORKFLOW GUIDE
+================================================================================
+
+This document explains how the project is structured, how to set it up, and how 
+to use the application step-by-step for all three roles: Admin, Vendor, and Customer.
+
+--------------------------------------------------------------------------------
+1. TECH STACK & ARCHITECTURE
+--------------------------------------------------------------------------------
+- Frontend: React.js, React Bootstrap, React-Icons, Axios, React Router.
+- Backend:  Node.js, Express.js.
+- Database: MySQL (using mysql2/promise).
+- Security: JWT (JSON Web Tokens) for authentication, Bcrypt for passwords, 
+            and Helmet for security headers.
+- Storage:  Local 'uploads' folder for product images.
+
+--------------------------------------------------------------------------------
+2. SETUP INSTRUCTIONS (RUNNING THE PROJECT)
+--------------------------------------------------------------------------------
+STEP 1: DATABASE SETUP
+- Open MySQL Workbench / phpMyAdmin.
+- Run the script in: /database/ecommerce_db.sql
+- This creates the 'multi_vendor_ecommerce' database and all necessary tables.
+
+STEP 2: BACKEND SETUP
+- Navigate to /backend directory.
+- Open .env and verify your MySQL credentials (DB_HOST, DB_USER, DB_PASSWORD).
+- Run: npm install
+- Run: node server.js (or npm start)
+- Server will run on http://localhost:5000
+
+STEP 3: FRONTEND SETUP
+- Navigate to /frontend directory.
+- Run: npm install
+- Run: npm start
+- Application will open on http://localhost:3000
+
+--------------------------------------------------------------------------------
+3. STEP-BY-STEP USAGE GUIDE
+--------------------------------------------------------------------------------
+
+A. CUSTOMER WORKFLOW (Shopping)
+1. Register: Go to /register and create a 'Customer' account.
+2. Login: Access the platform via /login.
+3. Browse: Go to 'Products' or 'Home' to see all available items.
+4. Search/Filter: Use the search bar or category filters to find products.
+5. Cart: Add items to your cart. Increase or decrease quantity.
+6. Wishlist: Click the 'Heart' icon on a product to save it for later.
+7. Profile: Manage your address and view your order history.
+
+B. VENDOR WORKFLOW (Selling)
+1. Register: Go to /register and select 'Join as Vendor'.
+2. Approval: An Admin must approve your store before you can sell.
+3. Dashboard: Once approved, log in to see your sales analytics (Real-time).
+4. Add Products: Go to 'Manage Products' -> 'Add New Product'. 
+   - Upload high-quality images (Stored in backend/uploads).
+   - Set price, discount, and stock levels.
+5. Manage Orders: See orders placed for your products and update their status.
+6. Analytics: Track your revenue, top-selling products, and stock alerts.
+
+C. ADMIN WORKFLOW (Management)
+1. Login: Access the admin panel using the predefined admin credentials.
+2. Manage Vendors: 
+   - View list of all vendors and their current status (Pending/Approved).
+   - Approve new vendor applications or suspend existing ones.
+3. System Dashboard:
+   - View real-time platform statistics (Total Revenue, Total Users, Orders).
+   - Monitor recent activities across the site.
+4. Reports: Generate and export sales reports (CSV/JSON/PDF).
+
+--------------------------------------------------------------------------------
+4. KEY FUNCTIONALITIES EXPLAINED
+--------------------------------------------------------------------------------
+- REAL-TIME ANALYTICS: The dashboards fetch fresh data every time you visit 
+  using backend aggregation queries.
+- IMAGE HANDLING: Images are uploaded via the Vendor dashboard, saved in the 
+  'backend/uploads' folder, and served via a unified 'imageHelper' in the frontend.
+- ROLE-BASED ACCESS (RBAC): Pages are protected. A Customer cannot access the 
+  Vendor dashboard, and only Admins can see the global stats.
+- DYNAMIC FOOTER: Contains links to 'About Us', 'Contact', 'Terms', and a 
+  'Seller Guide' for better user UX.
+
+--------------------------------------------------------------------------------
+5. TROUBLESHOOTING
+--------------------------------------------------------------------------------
+- IMAGES NOT SHOWING? Ensure the backend server is running. I updated the 
+  'Helmet' security policy to allow cross-origin image loading.
+- DATABASE ERROR? Check if MySQL server is ON and credentials in .env are correct.
+- PORT CONFLICT? By default, frontend is 3000 and backend is 5000. Ensure 
+  no other apps are using these ports.
+================================================================================
